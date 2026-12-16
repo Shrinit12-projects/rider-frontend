@@ -1,0 +1,23 @@
+name: rider_frontend
+description: Wanderer rider experience
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.3.4
+  get: ^4.7.3
+  shared_preferences: ^2.5.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/rider_splash.jpeg
+    - assets/images/motorcycle.svg
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
