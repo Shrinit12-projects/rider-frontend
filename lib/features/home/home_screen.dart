@@ -8,6 +8,9 @@ import '../profile/profile_screen.dart';
 import '../parties/screens/my_parties_screen.dart';
 import '../invites/data/invite_controller.dart';
 import '../invites/screens/invites_screen.dart';
+import '../map/map_screen.dart';
+import '../bookmarks/bookmark_screens.dart';
+import '../profile/yet_to_conquer_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -139,6 +142,26 @@ class _HomeScreenState extends State<HomeScreen> {
                       transition: Transition.rightToLeft,
                     ),
                   ),
+                  const SizedBox(height: 8),
+                  Row(children: [
+                    Expanded(child: _HomeActionButton(
+                      icon: Icons.flag_outlined,
+                      label: 'Conquer',
+                      onTap: () => Get.to(
+                        () => const YetToConquerScreen(),
+                        transition: Transition.rightToLeft,
+                      ),
+                    )),
+                    const SizedBox(width: 8),
+                    Expanded(child: _HomeActionButton(
+                      icon: Icons.bookmark_border,
+                      label: 'Saved Places',
+                      onTap: () => Get.to(
+                        () => const BookmarkListScreen(),
+                        transition: Transition.rightToLeft,
+                      ),
+                    )),
+                  ]),
                   const SizedBox(height: 26),
                   const Row(
                     children: [
@@ -432,8 +455,10 @@ class _HomeNavigationBar extends StatelessWidget {
             _NavItem(
               icon: Icons.map_outlined,
               label: 'Map',
-              onTap: () =>
-                  AppFeedback.showMessage(context, 'The map is coming soon.'),
+              onTap: () => Get.to(
+                () => const MapScreen(),
+                transition: Transition.rightToLeft,
+              ),
             ),
             _NavItem(
               icon: Icons.person_outline,

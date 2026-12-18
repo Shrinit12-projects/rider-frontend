@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,6 +12,7 @@ import '../features/bikes/data/bike_controller.dart';
 import '../features/parties/data/party_controller.dart';
 import '../features/invites/data/invite_controller.dart';
 import '../features/home/home_screen.dart';
+import '../features/map/map_screen.dart';
 import '../features/welcome/welcome_screen.dart';
 
 Future<void> main() async {
@@ -19,10 +21,40 @@ Future<void> main() async {
   runApp(WandererApp(preferences: preferences));
 }
 
-class WandererApp extends StatelessWidget {
+class WandererApp extends StatefulWidget {
   const WandererApp({super.key, required this.preferences});
 
   final SharedPreferences preferences;
+
+  @override
+  State<WandererApp> createState() => _WandererAppState();
+}
+
+class _WandererAppState extends State<WandererApp> {
+  static const _shareChannel = MethodChannel('com.wanderer/location_share');
+
+  @override
+  void initState() {
+    super.initState();
+    _shareChannel.setMethodCallHandler((call) async {
+      if (call.method == 'sharedText' && call.arguments is String) {
+        await _openSharedMap(call.arguments as String);
+        await _shareChannel.invokeMethod<void>('clearSharedText');
+      }
+    });
+    _shareChannel.invokeMethod<String>('getInitialSharedText').then((text) {
+      if (text == null || text.trim().isEmpty) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openSharedMap(text));
+    }).catchError((_) {});
+  }
+
+  Future<void> _openSharedMap(String text) async {
+    if (!mounted || text.trim().isEmpty) return;
+    Get.offAll(
+      () => MapScreen(sharedText: text),
+      transition: Transition.fadeIn,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +62,7 @@ class WandererApp extends StatelessWidget {
       title: 'Wanderer',
       debugShowCheckedModeBanner: false,
       initialBinding: BindingsBuilder(() {
-        Get.put(AuthController(preferences), permanent: true);
+        Get.put(AuthController(widget.preferences), permanent: true);
         Get.put(BikeController(Get.find<AuthController>()), permanent: true);
         Get.put(PartyController(Get.find<AuthController>()), permanent: true);
         Get.put(InviteController(Get.find<AuthController>()), permanent: true);

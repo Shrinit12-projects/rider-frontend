@@ -1,0 +1,3429 @@
+{
+  "info": {
+    "_postman_id": "83e1ecc3-33ea-473c-9807-eedcc4908e55",
+    "name": "rider-backend-apis",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49574063",
+    "_collection_link": "https://go.postman.co/collection/49574063-83e1ecc3-33ea-473c-9807-eedcc4908e55?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "getDetails",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/users/me",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "getDetails",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/users/me",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "users",
+                    "me"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 04:56:42 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=CGSfyjet4WJR1Z1O0bL0hXB4TA0r435CyEBGvmYL5Msql6vVvhUlar46fl0SIzBKLn0zH%2Bu%2BLsvzvPk8PlDC6pm%2BztQwBxfNNqKZx8xOJlbIc2iLOXJxB%2Brrq5NsrBlqJqjuiao%2B8GEXadP1CTXqFDzVig%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ab1a5c5cd07e08-SIN"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"aba22ceb-d56c-46e7-9d1d-931a42dadb88\",\n  \"rider_id\": \"AR0001\",\n  \"full_name\": \"Alice Rider\",\n  \"email\": \"alice@example.com\",\n  \"created_at\": \"2026-12-14T15:44:57.139553+05:30\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "signIN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.access_token) {",
+                  "  pm.environment.set(\"auth\", \"Bearer \" + data.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"alice@example.com\",\n    \"password\": \"Password123!\"\n  }\n\n// {\n//     \"email\": \"shrinitpoojary1234@gmail.com\",\n//     \"password\": \"Simba@18052020\"\n//   }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/signin",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "signin"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "signIN",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"alice@example.com\",\n    \"password\": \"Password123!\"\n  }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/signin",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "signin"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 05:36:04 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=rFokYEkhV4Xpce8bga0DwReyRuZ2GAv3b8T6soj4h2X8gLQRUhjqGEyqlIPTfvA2%2FPn28yeSWpQka3GeyPQDbaygCAxfv7vSYY9CfOnBqL4GqyjMXQEOMeIY3AJonsBiCZhhntXg4w%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ab540b7ce4ea32-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyaWRlcl9pZCI6IkFSMDAwMSIsImVtYWlsIjoiYWxpY2VAZXhhbXBsZS5jb20iLCJmdWxsX25hbWUiOiJBbGljZSBSaWRlciIsImlzcyI6InJpZGVyLWJhY2tlbmQiLCJzdWIiOiJhYmEyMmNlYi1kNTZjLTQ2ZTctOWQxZC05MzFhNDJkYWRiODgiLCJleHAiOjE3OTk5OTEzNjQsImlhdCI6MTc5NzM5OTM2NCwianRpIjoiNzJvT2hMRl9WckxtU19PdVotc28tQVlNZi1XSURGR1ZWQUZPdGFaWVJHOCJ9.SR_8aJR4V-jTpqcGudS-0bbNUGGCHgWu3A7fFwp9AOQ\",\n  \"refresh_token\": \"ILOYs-VD85pDDsEcLeoc2NfNmCe6QURmCcyl3efMQrk\",\n  \"token_type\": \"Bearer\",\n  \"expires_in\": 2592000,\n  \"user\": {\n    \"id\": \"aba22ceb-d56c-46e7-9d1d-931a42dadb88\",\n    \"rider_id\": \"AR0001\",\n    \"full_name\": \"Alice Rider\",\n    \"email\": \"alice@example.com\",\n    \"created_at\": \"2026-12-14T15:44:57.139553+05:30\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "signUP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"alice@example.com\",\n    \"password\": \"Password123!\"\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/signup",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "signup"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "signUP",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"email\": \"alice@example.com\",\n    \"password\": \"Password123!\"\n  }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/signup",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "signup"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 400,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "400"
+                },
+                {
+                  "key": "date",
+                  "value": "Tue, 15 Dec 2026 09:51:05 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "text/plain; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "43"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=O8C60ItF5zxQPHcXulnLf6kyrdbQ5E%2FGgCAIdKV8%2FmF1ozG%2FnixnJA76YmS9wv%2F8ZMseh%2BZamboKqfWXzT1VISYeCvnBS7KR6hZwXtzDoavALSMSYY%2BWMeHJzdW8mb%2F5bDzVrHAwcw%3D%3D\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6a48c3709292c07-MAA"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "Full name must include first and last name\n"
+            }
+          ]
+        },
+        {
+          "name": "UserByriderID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/riders/{{rider_id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "riders",
+                "{{rider_id}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "UserByriderID",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/riders/{{rider_id}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "riders",
+                    "{{rider_id}}"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 09:30:15 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "43"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=68qkpn8RoI7ix%2BshvFKYCbpdYWWgojktBZfT6%2Bv01bUBc8NBTk%2FAOThvS8DnCvSxUhH8Glzju0G6Hu7MmyiVdk8myvkExjh9zz%2BJacamkTr8VFl6S%2FPLehHz%2BWOiuU7MhnR%2BV77wIQ%3D%3D\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6acab138a18c19f-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"name\": \"Alice Rider\",\n  \"rider_id\": \"AR0001\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bikes",
+      "item": [
+        {
+          "name": "listBikes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/bikes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "bikes"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "listBikes",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/bikes",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "bikes"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 05:47:58 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=nPYMUY2yolRaVkV2P2M9tJjNhMbaq9cLK0KbMYOzNbqQgJvOtJC1y1s8dnBO2pc1CLlfz0XJ1LapKMR10LAZTM%2BfoHCU0COcFvtebeTxtI%2F9HHTg53kq8fk4huZzesZta97vO9rB3Q%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ab65793aca1712-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": \"b3439862-7130-4b02-97d6-2ad0b90256bb\",\n    \"nickname\": \"Redline\",\n    \"make\": \"Ducati\",\n    \"model\": \"Multistrada V4\",\n    \"model_year\": 2024,\n    \"fuel_tank_capacity_liters\": 22,\n    \"estimated_range_km\": 360,\n    \"registration\": \"8MTR-429\",\n    \"is_active\": true,\n    \"created_at\": \"2026-12-16T11:06:08.818339+05:30\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "addBikeDetails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nickname\": \"Redline\",\n    \"make\": \"Ducati\",\n    \"model\": \"Multistrada V4\",\n    \"model_year\": 2024,\n    \"fuel_tank_capacity_liters\": 22,\n    \"estimated_range_km\": 360,\n    \"registration\": \"8MTR-429\"\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/bikes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "bikes"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "addBikeDetails",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nickname\": \"Redline\",\n    \"make\": \"Ducati\",\n    \"model\": \"Multistrada V4\",\n    \"model_year\": 2024,\n    \"fuel_tank_capacity_liters\": 22,\n    \"estimated_range_km\": 360,\n    \"registration\": \"8MTR-429\"\n  }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/bikes",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "bikes"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "201"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 05:36:08 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "273"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=85hr%2BgCwf6mc%2B7PZnLO0Sj5n%2FgbvqWTvpcvN5YwpVy9lWZ9W11M3aKb%2FfBDcQclitdrNOe5g4NRhuuCoM0l6N0fShmOtsX5GpJdm1PwLSVOUmgqvgHCoz1eJwTi8KkRsn3dsZzRZtg%3D%3D\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ab54256c3aea32-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"b3439862-7130-4b02-97d6-2ad0b90256bb\",\n  \"nickname\": \"Redline\",\n  \"make\": \"Ducati\",\n  \"model\": \"Multistrada V4\",\n  \"model_year\": 2024,\n  \"fuel_tank_capacity_liters\": 22,\n  \"estimated_range_km\": 360,\n  \"registration\": \"8MTR-429\",\n  \"is_active\": true,\n  \"created_at\": \"2026-12-16T11:06:08.818339+05:30\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "specificBikeDetails",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/bikes/b3439862-7130-4b02-97d6-2ad0b90256bb",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "bikes",
+                "b3439862-7130-4b02-97d6-2ad0b90256bb"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "specificBikeDetails",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/bikes/b3439862-7130-4b02-97d6-2ad0b90256bb",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "bikes",
+                    "b3439862-7130-4b02-97d6-2ad0b90256bb"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 05:50:30 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=H3PdaN0IDeyGEiyTqfyU2NAkLPZbNNLy%2BzTQdf2cxh2U3Ld4SdDE8QnESnwSX2gBVfPC7nKsVkaQ2KOvjdttO7FHFc5CNs4gehCBD%2FaMSPmzQ4tAFi%2Bt7iyzjE9plGzFpnk70tc4vQ%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ab69312ed6c1bf-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"b3439862-7130-4b02-97d6-2ad0b90256bb\",\n  \"nickname\": \"Redline\",\n  \"make\": \"Ducati\",\n  \"model\": \"Multistrada V4\",\n  \"model_year\": 2024,\n  \"fuel_tank_capacity_liters\": 22,\n  \"estimated_range_km\": 360,\n  \"registration\": \"8MTR-429\",\n  \"is_active\": true,\n  \"created_at\": \"2026-12-16T11:06:08.818339+05:30\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nickname\":\"Redline\",\"make\":\"Ducati\",\"model\":\"Multistrada V4\",\"model_year\":2024,\"fuel_tank_capacity_liters\":22,\"estimated_range_km\":360,\"registration\":\"8MTR-429\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/bikes/b3439862-7130-4b02-97d6-2ad0b90256bb",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "bikes",
+                "b3439862-7130-4b02-97d6-2ad0b90256bb"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "update",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"nickname\":\"Redline\",\"make\":\"Ducati\",\"model\":\"Multistrada V4\",\"model_year\":2024,\"fuel_tank_capacity_liters\":22,\"estimated_range_km\":360,\"registration\":\"8MTR-429\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/bikes/b3439862-7130-4b02-97d6-2ad0b90256bb",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "bikes",
+                    "b3439862-7130-4b02-97d6-2ad0b90256bb"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 05:54:07 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=jdF9Xj7y55Ez9WY00pnVth6Fo4K3wQGGexr4ouB1SDzUzxo%2BBNv%2BWuZZM75CgulGww0ShwROZAGBgRicoR0kCnQUaYTWB98e3Gp%2FBcwqXVpUCbp9JVx1Fi72LmOhBpYc1frnLohdbA%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ab6e7dbb751712-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"b3439862-7130-4b02-97d6-2ad0b90256bb\",\n  \"nickname\": \"Redline\",\n  \"make\": \"Ducati\",\n  \"model\": \"Multistrada V4\",\n  \"model_year\": 2024,\n  \"fuel_tank_capacity_liters\": 22,\n  \"estimated_range_km\": 360,\n  \"registration\": \"8MTR-429\",\n  \"is_active\": true,\n  \"created_at\": \"2026-12-16T11:06:08.818339+05:30\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/bikes/b3439862-7130-4b02-97d6-2ad0b90256bb",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "bikes",
+                "b3439862-7130-4b02-97d6-2ad0b90256bb"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "delete",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/bikes/b3439862-7130-4b02-97d6-2ad0b90256bb",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "bikes",
+                    "b3439862-7130-4b02-97d6-2ad0b90256bb"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "204"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 05:56:06 GMT"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=kc3eQl1URHLemiGz5Icy90PeBtlZZb2G4V8wpgHS34ppUZKsCJL0EaZ82vyveEw2Y349VyqwT4%2B525ofhx8gLGaw8389suX3iHbR7fH6nLqRRVgiZTS1AKBn5kPlrbUqCnMsGudQAw%3D%3D\"}]}"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ab7161e89bc16f-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Party",
+      "item": [
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sierra Riders Crew\",\n  \"home_region\": \"Northern California - Sierra Foothills\",\n  \"members\": [\n    { \"rider_id\": \"SP0002\" }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/parties",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "parties"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sierra Riders Crew\",\n  \"home_region\": \"Northern California - Sierra Foothills\",\n  \"members\": [\n    { \"rider_id\": \"SP0002\" }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/parties",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "parties"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "201"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 09:52:49 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "426"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=7CgimsLAc2yAjXrRIXBZ1Pc5BlPu1wKTLonOCMXitP9Q%2BOTNoFh1B3oeRpyD%2FH561c943%2Bry6d6REA%2BRwPkRbcYC1yWl%2FLbREj6vHROBZV39fKDqmpvmmROQ%2FGKicMdC6NPYZUUZrA%3D%3D\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6accc238bcac174-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"c3fc8a98-dcdb-4f50-896e-69a2995666e2\",\n  \"code\": \"GRP-3A9ADD874D\",\n  \"name\": \"Sierra Riders Crew\",\n  \"home_region\": \"Northern California - Sierra Foothills\",\n  \"created_by\": \"aba22ceb-d56c-46e7-9d1d-931a42dadb88\",\n  \"created_at\": \"2026-12-16T15:22:49.744607+05:30\",\n  \"members\": [\n    {\n      \"name\": \"Alice Rider\",\n      \"rider_id\": \"AR0001\",\n      \"status\": \"accepted\",\n      \"role\": \"leader\"\n    },\n    {\n      \"name\": \"Shrinit Poojary\",\n      \"rider_id\": \"SP0002\",\n      \"status\": \"pending\",\n      \"role\": \"member\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "listParty",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/parties",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "parties"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "listParty",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/parties",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "parties"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 10:04:45 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=NG%2FkcGAHsP208C1qXrNAxytL7NXmgoKOip3nJI2Sz0RxwOm5OuelwG%2FXlZWMTunqmHJr79jYqhZVSQtjB0usp%2Fe8Z4VaGKfxSBvgJsNVc4Mqtu7iM2EsAVWhKtAJQ0C532dsenh9tw%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6acdd9bfd00c1ae-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": \"c3fc8a98-dcdb-4f50-896e-69a2995666e2\",\n    \"code\": \"GRP-3A9ADD874D\",\n    \"name\": \"Sierra Riders Crew\",\n    \"home_region\": \"Northern California - Sierra Foothills\",\n    \"created_by\": \"AR0001\",\n    \"created_at\": \"2026-12-16T15:22:49.744607+05:30\",\n    \"members\": [\n      {\n        \"name\": \"Alice Rider\",\n        \"rider_id\": \"AR0001\",\n        \"status\": \"accepted\",\n        \"role\": \"leader\"\n      },\n      {\n        \"name\": \"Shrinit Poojary\",\n        \"rider_id\": \"SP0002\",\n        \"status\": \"pending\",\n        \"role\": \"member\"\n      }\n    ]\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "getPartyDetails",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/parties/{{party_id}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "parties",
+                "{{party_id}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "getPartyDetails",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:8080/parties/{{party_id}}",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "parties",
+                    "{{party_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 16 Dec 2026 10:04:00 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "426"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"c3fc8a98-dcdb-4f50-896e-69a2995666e2\",\n  \"code\": \"GRP-3A9ADD874D\",\n  \"name\": \"Sierra Riders Crew\",\n  \"home_region\": \"Northern California - Sierra Foothills\",\n  \"created_by\": \"aba22ceb-d56c-46e7-9d1d-931a42dadb88\",\n  \"created_at\": \"2026-12-16T15:22:49.744607+05:30\",\n  \"members\": [\n    {\n      \"name\": \"Alice Rider\",\n      \"rider_id\": \"AR0001\",\n      \"status\": \"accepted\",\n      \"role\": \"leader\"\n    },\n    {\n      \"name\": \"Shrinit Poojary\",\n      \"rider_id\": \"SP0002\",\n      \"status\": \"pending\",\n      \"role\": \"member\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "makeLeader",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"role\":\"leader\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/parties/{{party_id}}/members/{{rider_id}}/role",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "parties",
+                "{{party_id}}",
+                "members",
+                "{{rider_id}}",
+                "role"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "makeLeader",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"role\":\"leader\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/parties/{{party_id}}/members/{{rider_id}}/role",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "parties",
+                    "{{party_id}}",
+                    "members",
+                    "{{rider_id}}",
+                    "role"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "204"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 10:38:50 GMT"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=QxbGmhzoVhfk6A4ZeTxrwtU39qeN%2BlGKDXp2zOaGqQF85fiQ0NJ0UOdHURoBcO%2B6hCIf%2FMdgXV3NhqdH4IuR0EikUxoharow60MKoNZy0l4Dm7IAg2OvBqiUYlgU1RGwGNrrbdFqeQ%3D%3D\"}]}"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ad0f8c5dacc181-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "demoteMember",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"role\":\"member\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/parties/{{party_id}}/members/{{rider_id}}/role",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "parties",
+                "{{party_id}}",
+                "members",
+                "{{rider_id}}",
+                "role"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "demoteMember",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"role\":\"member\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/parties/{{party_id}}/members/{{rider_id}}/role",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "parties",
+                    "{{party_id}}",
+                    "members",
+                    "{{rider_id}}",
+                    "role"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "204"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 10:38:55 GMT"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=8p0SXakVWnIDTNA%2BgBG5b1mhhdQGsCnB2bogStvet21ICVkDAbaJoPG9qoqIyNZ%2FGXMnMvCtlxrreXvAhGGez%2Fs3%2Bw0GXLKvy0f%2FGyZgYXkv8y0TYj8K5mbD0gyLuh%2BYEfOrmvJrmg%3D%3D\"}]}"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ad0fac3946c181-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "removeMember",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/parties/{{party_id}}/members/{{rider_id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "parties",
+                "{{party_id}}",
+                "members",
+                "{{rider_id}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "removeMember",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/parties/{{party_id}}/members/{{rider_id}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "parties",
+                    "{{party_id}}",
+                    "members",
+                    "{{rider_id}}"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "204"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 10:39:00 GMT"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=LlDXBBI68GZgkltzo6cfGf20PWSc0Hz8iqRK%2BEV%2F36qMtIOFJuICKL6BjNACyNod1%2FpRFHSa%2BkxN2qOnDodkbPbvKDOaE4zO05DVo%2BKxJeRVl1wns5Ud%2FEIEhRKhw6Z2nwBLF792zw%3D%3D\"}]}"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ad0fcdac58c181-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "leaveParty",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/parties/{{party_id}}/leave",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "parties",
+                "{{party_id}}",
+                "leave"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "leaveParty",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/parties/{{party_id}}/leave",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "parties",
+                    "{{party_id}}",
+                    "leave"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 409,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "409"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 10:39:05 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "text/plain; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "38"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=TMBMj13V7hpVWmCutZ0LpjvoSkRjUClx6MMolgaYttBVFj4y8x%2B%2BTpHTZj0AMk1m43jA2K7Ez7KgnYKXU3eI1aqpaqFZdJclDtf7W%2FqjZAx1mxxL3y0jo9wK1DliU18ZHHXOF6WBkA%3D%3D\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ad0fedfd68c181-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "party must retain at least one leader\n"
+            }
+          ]
+        },
+        {
+          "name": "deleteParty",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/parties/{{party_id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "parties",
+                "{{party_id}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "deleteParty",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/parties/{{party_id}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "parties",
+                    "{{party_id}}"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "204"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 10:39:46 GMT"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=vzywXB4zv4zDqNdVvWWe3zpa9s7hlM3SjJ4k1Z7Yj6TsJEEvtjQTL2k6Em8XB%2BUMZ53%2BSoPYtPQxOXGQnI4ttDFoFDWrYg%2BD%2FIZRC%2BukElcVo0aqsUBNp4%2Bp8cWxix%2F%2FWy9EyAO1mg%3D%3D\"}]}"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ad10ece982c181-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "partyInvite",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rider_id\":{{rider_id}}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/parties/{{party_id}}/invites",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "parties",
+                "{{party_id}}",
+                "invites"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "partyInvite",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"rider_id\":\"{{rider_id}}\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/parties/{{party_id}}/invites",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "parties",
+                    "{{party_id}}",
+                    "invites"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "201"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 10:51:17 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "500"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=7Jpzrn6lShpYvNfxWkBehtt7W0Hx%2FkH%2B4tC%2F30da4rHGGskFWombUNG4wQcZs%2FwEINCGt7yRLkwMRYlNl8PmdhCFRA3TYSu0%2Bn%2BJeXzLvVeRkFKveSWLM8HZq8Kj7GiY0obkyskwTA%3D%3D\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ad21c83b03d817-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"ad8d2626-68ea-4a0e-9f89-ad3fa3f54ee0\",\n  \"heading\": \"Sierra Riders Crew\",\n  \"description\": \"\",\n  \"type\": \"party\",\n  \"status\": \"pending\",\n  \"created_at\": \"2026-12-16T16:21:17.528795+05:30\",\n  \"sender_name\": \"Alice Rider\",\n  \"sender_rider_id\": \"AR0001\",\n  \"recipient_name\": \"Shrinit Poojary\",\n  \"recipient_rider_id\": \"SP0002\",\n  \"party_id\": \"c2f417b0-dd4c-4a27-9a83-1d9af711d2e0\",\n  \"party\": {\n    \"party_name\": \"Sierra Riders Crew\",\n    \"party_code\": \"GRP-24F468B700\",\n    \"invited_by_name\": \"Alice Rider\",\n    \"invited_by_rider_id\": \"AR0001\",\n    \"total_riders\": 1\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "recievedPendingInvites",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/invites?type=all",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "invites"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "all"
+                }
+              ]
+            },
+            "description": "## Received pending invites\n\nReturns the pending invites received by the authenticated user. Use the `type` query parameter to filter which kind of invites are returned.\n\n### Request\n\n`GET {{url}}/invites?type={filter}`\n\n### Headers\n\n| Header | Value | Description |\n| --- | --- | --- |\n| Authorization | `{{auth}}` | Bearer token of the authenticated user (`Bearer {access_token}`). Required. |\n\n### Query parameters\n\n| Name | Required | Values | Description |\n| --- | --- | --- | --- |\n| type | Yes | `all`, `party`, `ride` | Filters the invites returned. |\n\n### Filter values\n\n- `all`: all pending invites (party and ride). This is the value currently set in this request.\n    \n- `party`: only party invites.\n    \n- `ride`: only ride invites.\n    \n\n### Examples\n\n```\nGET {{url}}/invites?type=all\nGET {{url}}/invites?type=party\nGET {{url}}/invites?type=ride\n\n ```\n\n```\ncurl --request GET \\\n  --url \"http://localhost:8080/api/v1/invites?type=party\" \\\n  --header \"Authorization: Bearer {{access_token}}\"\n\n ```\n\n### Response (200 OK)\n- `invites[]`: `id`, `heading`, `description`, `type` (party or ride), `status` (pending), `created_at`, `sender_name`, `sender_rider_id`, `recipient_name`, `recipient_rider_id`, `party_id`, and a `party` object (`party_name`, `party_code`, `invited_by_name`, `invited_by_rider_id`, `total_riders`) for party invites.\n- `counts`: `pending_count`, `ride_count`, `all_count`, `party_count`.\n\n### Notes\n\n- Requests without a valid Authorization header are expected to be rejected as unauthorized."
+          },
+          "response": [
+            {
+              "name": "recievedPendingInvites",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/invites?type=all",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "invites"
+                  ],
+                  "query": [
+                    {
+                      "key": "type",
+                      "value": "all"
+                    }
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 10:48:51 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=TSOUPoZVmdGFseHuKKalLQ%2FdXTTlYqaGuPUnv340ay8aWcuvJdpY5NgploAE7VGw%2Fsm2rcbLLIOWo%2FJKC1kujw8Vz2cXNW54Cw2k4MVuWcG3ZmT27LNtWczr7ROtrVHS6OS9E5%2FH%2Bg%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ad1e396b238087-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"invites\": [\n    {\n      \"id\": \"f3281f55-d97f-4cd2-b176-a3dd719ead4d\",\n      \"heading\": \"Sierra Riders Crew\",\n      \"description\": \"\",\n      \"type\": \"party\",\n      \"status\": \"pending\",\n      \"created_at\": \"2026-12-16T16:14:11.757423+05:30\",\n      \"sender_name\": \"Alice Rider\",\n      \"sender_rider_id\": \"AR0001\",\n      \"recipient_name\": \"Shrinit Poojary\",\n      \"recipient_rider_id\": \"SP0002\",\n      \"party_id\": \"c2f417b0-dd4c-4a27-9a83-1d9af711d2e0\",\n      \"party\": {\n        \"party_name\": \"Sierra Riders Crew\",\n        \"party_code\": \"GRP-24F468B700\",\n        \"invited_by_name\": \"Alice Rider\",\n        \"invited_by_rider_id\": \"AR0001\",\n        \"total_riders\": 1\n      }\n    }\n  ],\n  \"counts\": {\n    \"pending_count\": 1,\n    \"ride_count\": 0,\n    \"all_count\": 1,\n    \"party_count\": 1\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invites",
+      "item": [
+        {
+          "name": "Accept/Reject",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"accepted\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/invites/{{invite_id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "invites",
+                "{{invite_id}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Accept/Reject",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"status\":\"accepted\"}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/invites/{{invite_id}}",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "invites",
+                    "{{invite_id}}"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 10:28:44 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=cftu8N6NKZLnt1lQtvt3ItItcW381rClKrBp3PnYq%2B3Q7bTaoKux%2BHQ2aSzNM1ARs4iAkIuPhQh9epRLCZE6OPWKrtNHclpi07N95Nt4xjvAzF%2FdQSwzEp4xu5Q7C0v4FekQe8TXNA%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ad00c43931999b-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"56676129-6c30-4dcd-8806-9be97dba06a8\",\n  \"heading\": \"Sierra Riders Crew\",\n  \"description\": \"\",\n  \"type\": \"party\",\n  \"status\": \"accepted\",\n  \"created_at\": \"2026-12-16T15:22:49.744607+05:30\",\n  \"sender_name\": \"Alice Rider\",\n  \"sender_rider_id\": \"AR0001\",\n  \"recipient_name\": \"Shrinit Poojary\",\n  \"recipient_rider_id\": \"SP0002\",\n  \"party_id\": \"c3fc8a98-dcdb-4f50-896e-69a2995666e2\",\n  \"party\": {\n    \"party_name\": \"Sierra Riders Crew\",\n    \"party_code\": \"GRP-3A9ADD874D\",\n    \"invited_by_name\": \"Alice Rider\",\n    \"invited_by_rider_id\": \"AR0001\",\n    \"total_riders\": 2\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "listSentInvites",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/invites/sent?type=all",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "invites",
+                "sent"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "all",
+                  "description": "can have (party, ride)"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "listSentInvites",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/invites/sent?type=all",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "invites",
+                    "sent"
+                  ],
+                  "query": [
+                    {
+                      "key": "type",
+                      "value": "all"
+                    }
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Wed, 16 Dec 2026 10:31:56 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=dzlTuLW04SUHHlgQmzyT1keBISdd5piyMnYW1bQNK7ga1AQQDKCsgQJ2gONQYBWZxCr7pPW1ISbwIwwbQnxhidCjFvTswBAPDfuowCSmbfeuMvlEfsp4Bfzh%2B2LqVKYQ6IujKJvDDQ%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6ad0572dba8c18d-BLR"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"invites\": [\n    {\n      \"id\": \"56676129-6c30-4dcd-8806-9be97dba06a8\",\n      \"heading\": \"Sierra Riders Crew\",\n      \"description\": \"\",\n      \"type\": \"party\",\n      \"status\": \"accepted\",\n      \"created_at\": \"2026-12-16T15:22:49.744607+05:30\",\n      \"sender_name\": \"Alice Rider\",\n      \"sender_rider_id\": \"AR0001\",\n      \"recipient_name\": \"Shrinit Poojary\",\n      \"recipient_rider_id\": \"SP0002\",\n      \"party_id\": \"c3fc8a98-dcdb-4f50-896e-69a2995666e2\",\n      \"party\": {\n        \"party_name\": \"Sierra Riders Crew\",\n        \"party_code\": \"GRP-3A9ADD874D\",\n        \"invited_by_name\": \"Alice Rider\",\n        \"invited_by_rider_id\": \"AR0001\",\n        \"total_riders\": 2\n      }\n    }\n  ],\n  \"counts\": {\n    \"pending_count\": 0,\n    \"ride_count\": 0,\n    \"all_count\": 1,\n    \"party_count\": 1\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bookmark",
+      "item": [
+        {
+          "name": "CreateBookmarks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"label\": \"random\",\n    \"bookmark_name\": \"JP Nagar 8th Phase\",\n    \"full_address\": \"48, 3rd Main Rd, Kothnur, Shreya Colony, 8th Phase, J. P. Nagar, Bengaluru\",\n    \"latitude\": 11.88271,\n    \"longitude\": 72.58006\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/bookmarks",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "bookmarks"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "CreateBookmarks",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"label\": \"random\",\n    \"bookmark_name\": \"JP Nagar 8th Phase\",\n    \"full_address\": \"48, 3rd Main Rd, Kothnur, Shreya Colony, 8th Phase, J. P. Nagar, Bengaluru\",\n    \"latitude\": 11.88271,\n    \"longitude\": 72.58006\n  }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/bookmarks",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "bookmarks"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "201"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 17 Dec 2026 15:20:17 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "327"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=koOCxKLAUWkP0PeqOOC84gI6p3Azw0o%2F%2FFCTQY5RuBEBrj2f9N9KPoEx1VDzUinXJZyNjLa%2BxtjivX0Kco3ECPkbSZOAjv0yaTU07MUXZqIM5b4iSgG%2FZDnKNAtL%2BiDc%2BlX5KR4gqA%3D%3D\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6b6e930a837842a-SIN"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"f1fde4be-dc7e-456f-9bcf-7b5730a831fb\",\n  \"label\": \"home\",\n  \"bookmark_name\": \"JP Nagar 8th Phase\",\n  \"full_address\": \"48, 3rd Main Rd, Kothnur, Shreya Colony, 8th Phase, J. P. Nagar, Bengaluru\",\n  \"latitude\": 12.88271,\n  \"longitude\": 77.58006,\n  \"created_at\": \"2026-12-17T20:50:17.197833+05:30\",\n  \"updated_at\": \"2026-12-17T20:50:17.197833+05:30\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "list",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/bookmarks",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "bookmarks"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "list",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/bookmarks",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "bookmarks"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 17 Dec 2026 15:23:02 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=r1CM21lxhQ3AhzXGEt8Y95z5DrwDJaYYusLszzN0j1cODRtoLnW%2FvK6r09FKX5fP6fwu3ZUUPcbJRGzdoyeeHvPJKk0mTVhsMKzGY7cQYu8kJSccUPjubixYDHf3vBXmWERM0lr%2FRD9tAAK0DDrlG7FwSg%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6b6ed3a89a290dd-SIN"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": \"f1fde4be-dc7e-456f-9bcf-7b5730a831fb\",\n    \"label\": \"home\",\n    \"bookmark_name\": \"JP Nagar 8th Phase\",\n    \"full_address\": \"48, 3rd Main Rd, Kothnur, Shreya Colony, 8th Phase, J. P. Nagar, Bengaluru\",\n    \"latitude\": 12.88271,\n    \"longitude\": 77.58006,\n    \"created_at\": \"2026-12-17T20:50:17.197833+05:30\",\n    \"updated_at\": \"2026-12-17T20:50:17.197833+05:30\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "view",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/bookmarks/f1fde4be-dc7e-456f-9bcf-7b5730a831fb",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "bookmarks",
+                "f1fde4be-dc7e-456f-9bcf-7b5730a831fb"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "view",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"label\": \"home\",\n    \"bookmark_name\": \"JP Nagar 8th Phase\",\n    \"full_address\": \"48, 3rd Main Rd, Kothnur, Shreya Colony, 8th Phase, J. P. Nagar, Bengaluru\",\n    \"latitude\": 12.88271,\n    \"longitude\": 77.58006\n  }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/bookmarks/f1fde4be-dc7e-456f-9bcf-7b5730a831fb",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "bookmarks",
+                    "f1fde4be-dc7e-456f-9bcf-7b5730a831fb"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 17 Dec 2026 15:24:11 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=HWReKvqUx%2FjfOf7Mn0p9VGjt9HPQ4qj02Lt94JpJ34X7cer0J55EVvSA6yd%2FWkzV3AzqwrAQbgzppCeXiBk1r4FRpXzXHr2h%2FvIcSGXT74dYtijScHJ%2BCT1Mcbp%2BA5unZ%2BURp0Utvm5b6gVleQZwSrx1%2BQ%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6b6eee7f82fffe4-SIN"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"f1fde4be-dc7e-456f-9bcf-7b5730a831fb\",\n  \"label\": \"home\",\n  \"bookmark_name\": \"JP Nagar 8th Phase\",\n  \"full_address\": \"48, 3rd Main Rd, Kothnur, Shreya Colony, 8th Phase, J. P. Nagar, Bengaluru\",\n  \"latitude\": 12.88271,\n  \"longitude\": 77.58006,\n  \"created_at\": \"2026-12-17T20:50:17.197833+05:30\",\n  \"updated_at\": \"2026-12-17T20:54:12.063874+05:30\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"label\": \"home\",\n    \"bookmark_name\": \"JP Nagar 8th Phase\",\n    \"full_address\": \"48, 3rd Main Rd, Kothnur, Shreya Colony, 8th Phase, J. P. Nagar, Bengaluru\",\n    \"latitude\": 12.88271,\n    \"longitude\": 77.58006\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/bookmarks/f1fde4be-dc7e-456f-9bcf-7b5730a831fb",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "bookmarks",
+                "f1fde4be-dc7e-456f-9bcf-7b5730a831fb"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "update",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"label\": \"home\",\n    \"bookmark_name\": \"JP Nagar 8th Phase\",\n    \"full_address\": \"48, 3rd Main Rd, Kothnur, Shreya Colony, 8th Phase, J. P. Nagar, Bengaluru\",\n    \"latitude\": 12.88271,\n    \"longitude\": 77.58006\n  }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/bookmarks/f1fde4be-dc7e-456f-9bcf-7b5730a831fb",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "bookmarks",
+                    "f1fde4be-dc7e-456f-9bcf-7b5730a831fb"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 17 Dec 2026 15:27:02 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Gy0xIHasgviYPQpkBfcaT4VZbgS%2BBeO6Vzo%2F72fiV4WV3JIzAyHbG96Q21lSQyNRFZso8jt3yYbcdk1ep3WA6j8mxhl%2BGrTYNQvxZLaK5ajml0cfAyNF0NWt0oqnlgZevVWS83UeN4DCseq%2BLGA%2Bo5KTKA%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6b6f3182f867a82-SIN"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"f1fde4be-dc7e-456f-9bcf-7b5730a831fb\",\n  \"label\": \"home\",\n  \"bookmark_name\": \"JP Nagar 8th Phase\",\n  \"full_address\": \"48, 3rd Main Rd, Kothnur, Shreya Colony, 8th Phase, J. P. Nagar, Bengaluru\",\n  \"latitude\": 12.88271,\n  \"longitude\": 77.58006,\n  \"created_at\": \"2026-12-17T20:50:17.197833+05:30\",\n  \"updated_at\": \"2026-12-17T20:57:03.03269+05:30\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/bookmarks/f1fde4be-dc7e-456f-9bcf-7b5730a831fb",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "bookmarks",
+                "f1fde4be-dc7e-456f-9bcf-7b5730a831fb"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/bookmarks/f1fde4be-dc7e-456f-9bcf-7b5730a831fb",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "bookmarks",
+                    "f1fde4be-dc7e-456f-9bcf-7b5730a831fb"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "204"
+                },
+                {
+                  "key": "date",
+                  "value": "Thu, 17 Dec 2026 15:29:04 GMT"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=eRNdOgbVWCYhCqnR2VHjR3lsPKFOPSEA%2FYikyxaQMXLPONABArzzKddt1hi3zYVuti7vr4qygJgKvYjwKnUFBfVk7L9WlMCdvMvtuc2KDadIgXRkEW3euSxyTUJIWiNWXCxw%2BpCIbpTvgCAob2PY0MBiHA%3D%3D\"}]}"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6b6f6122d18f912-SIN"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Yet to Conquer",
+      "item": [
+        {
+          "name": "AddtoConquer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Stelvio Pass\",\n  \"address\": \"Stelvio Pass, South Tyrol, Italy\",\n  \"latitude\": 46.5286,\n  \"longitude\": 10.453,\n  \"route_notes\": \"Best ridden June to September.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/yet-to-conquer",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "yet-to-conquer"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "AddtoConquer",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Stelvio Pass\",\n  \"address\": \"Stelvio Pass, South Tyrol, Italy\",\n  \"latitude\": 46.5286,\n  \"longitude\": 10.453,\n  \"route_notes\": \"Best ridden June to September.\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/yet-to-conquer",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "yet-to-conquer"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "201"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 18 Dec 2026 05:17:42 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "313"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=n4zafH2%2FtOlwB4thuI0z2i6aDN2Rs%2BGc5HUb6RCIb%2Fy5uzacpoZWiTpxP19Fs7VvOUS4mlUf7FsxCSvQHCRagsV%2Bp03ictPv8FHyX%2FTLlZoxjlJwnQq3qc8qEhaJc8E4LSXUdEUJ%2Bw%3D%3D\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6bbb3e2fd725489-DEL"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"eb0fffba-c078-43be-9048-fe64536de6a8\",\n  \"name\": \"Stelvio Pass\",\n  \"address\": \"Stelvio Pass, South Tyrol, Italy\",\n  \"latitude\": 46.5286,\n  \"longitude\": 10.453,\n  \"route_notes\": \"Best ridden June to September.\",\n  \"status\": \"planned\",\n  \"created_at\": \"2026-12-18T10:47:45.306388+05:30\",\n  \"updated_at\": \"2026-12-18T10:47:45.306388+05:30\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GetList",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/yet-to-conquer",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "yet-to-conquer"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "GetList",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/yet-to-conquer",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "yet-to-conquer"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 18 Dec 2026 05:22:13 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=hthP4xlSdYITlQsuQgqJ%2Fxmmhuh%2BQrc053kUynrLFtCzSacb51FRlnkPZi2nANZI66BQ%2BB5Ut4U93W9AwYG6wvq1zkEqlgYvVsDQa%2Fe1Cpunj0AaDYG6qIbsWmX7XCh8RPyulZ6Fww%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6bbba819d547ec6-DEL"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": \"eb0fffba-c078-43be-9048-fe64536de6a8\",\n    \"name\": \"Stelvio Pass\",\n    \"address\": \"Stelvio Pass, South Tyrol, Italy\",\n    \"latitude\": 46.5286,\n    \"longitude\": 10.453,\n    \"route_notes\": \"Best ridden June to September.\",\n    \"status\": \"planned\",\n    \"created_at\": \"2026-12-18T10:47:45.306388+05:30\",\n    \"updated_at\": \"2026-12-18T10:47:45.306388+05:30\"\n  },\n  {\n    \"id\": \"70bb40e4-c4e6-4062-830b-3907a2aee03f\",\n    \"name\": \"Stelvio Pass\",\n    \"address\": \"Stelvio Pass\",\n    \"latitude\": 46.5286,\n    \"longitude\": 10.453,\n    \"route_notes\": \"Best ridden June to September when snow clears.\",\n    \"status\": \"planned\",\n    \"created_at\": \"2026-12-18T10:26:22.505308+05:30\",\n    \"updated_at\": \"2026-12-18T10:26:22.505308+05:30\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "plannedfPlaces",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/yet-to-conquer?status=planned",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "yet-to-conquer"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "planned"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "plannedfPlaces",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/yet-to-conquer?status=planned",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "yet-to-conquer"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "planned"
+                    }
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 18 Dec 2026 05:23:35 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=0ebzv7hKGBDyaXYDKMigYgki3FTVpG94sYveVICjy83qiFFyCIs6UcpgglYIgasZ%2FIbuKLx%2Fxbjy5GfFVAjgpOHlYQkDO%2FUJAlYJ07DYiazbRplLD8jyQiLhqBecDrO07s7SmM5%2Bqg%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6bbbc83a8c52b0d-DEL"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": \"eb0fffba-c078-43be-9048-fe64536de6a8\",\n    \"name\": \"Stelvio Pass\",\n    \"address\": \"Stelvio Pass, South Tyrol, Italy\",\n    \"latitude\": 46.5286,\n    \"longitude\": 10.453,\n    \"route_notes\": \"Best ridden June to September.\",\n    \"status\": \"planned\",\n    \"created_at\": \"2026-12-18T10:47:45.306388+05:30\",\n    \"updated_at\": \"2026-12-18T10:47:45.306388+05:30\"\n  },\n  {\n    \"id\": \"70bb40e4-c4e6-4062-830b-3907a2aee03f\",\n    \"name\": \"Stelvio Pass\",\n    \"address\": \"Stelvio Pass\",\n    \"latitude\": 46.5286,\n    \"longitude\": 10.453,\n    \"route_notes\": \"Best ridden June to September when snow clears.\",\n    \"status\": \"planned\",\n    \"created_at\": \"2026-12-18T10:26:22.505308+05:30\",\n    \"updated_at\": \"2026-12-18T10:26:22.505308+05:30\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "conqueredPlaces",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/yet-to-conquer?status=conquered",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "yet-to-conquer"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "conquered"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "conqueredPlaces",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/yet-to-conquer?status=conquered",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "yet-to-conquer"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "conquered"
+                    }
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 18 Dec 2026 05:24:23 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "3"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=tMaI7IwVO4DIQMp9OpfXgUdXbe5TPH38hlGlkZfZzLyLg%2B4pdvuQqJvoOmGNRQdNR25zwN9pC9j0L99Nfk3nuQg152oZWCPDFuu3ZNSUZsCWZ1aQ53A2zdl9zHDVKjiDodQhnjjSUg%3D%3D\"}]}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6bbbdb03b702b0d-DEL"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "[]"
+            }
+          ]
+        },
+        {
+          "name": "GetDetails",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/yet-to-conquer/eb0fffba-c078-43be-9048-fe64536de6a8",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "yet-to-conquer",
+                "eb0fffba-c078-43be-9048-fe64536de6a8"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "GetDetails",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/yet-to-conquer/eb0fffba-c078-43be-9048-fe64536de6a8",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "yet-to-conquer",
+                    "eb0fffba-c078-43be-9048-fe64536de6a8"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 18 Dec 2026 05:25:37 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=1%2BpDF0unj547nm01Hme1nCoQ5VKESz7OPI%2BiY%2Bbg8%2Bbsg8m4swYFMPkSYQvJ4R8HIvkwNgyVx2h2G6Cz1kMBgeMK9W9MqExCQH7ccVXMbA75J0cL8CMsER0%2BHi3fQCQMGbB5KMz04g%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6bbbf7c1f81a5d3-DEL"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"eb0fffba-c078-43be-9048-fe64536de6a8\",\n  \"name\": \"Stelvio Pass\",\n  \"address\": \"Stelvio Pass, South Tyrol, Italy\",\n  \"latitude\": 46.5286,\n  \"longitude\": 10.453,\n  \"route_notes\": \"Best ridden June to September.\",\n  \"status\": \"planned\",\n  \"created_at\": \"2026-12-18T10:47:45.306388+05:30\",\n  \"updated_at\": \"2026-12-18T10:47:45.306388+05:30\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Stelvio Pass\",\n  \"address\": \"Stelvio Pass, South Tyrol, Italy\",\n  \"latitude\": 46.5286,\n  \"longitude\": 10.453,\n  \"route_notes\": \"Best ridden June to September.\",\n  \"status\": \"planned\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{url}}/yet-to-conquer/eb0fffba-c078-43be-9048-fe64536de6a8",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "yet-to-conquer",
+                "eb0fffba-c078-43be-9048-fe64536de6a8"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "edit",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Stelvio Pass\",\n  \"address\": \"Stelvio Pass, South Tyrol, Italy\",\n  \"latitude\": 46.5286,\n  \"longitude\": 10.453,\n  \"route_notes\": \"Best ridden June to September.\",\n  \"status\": \"planned\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url}}/yet-to-conquer/eb0fffba-c078-43be-9048-fe64536de6a8",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "yet-to-conquer",
+                    "eb0fffba-c078-43be-9048-fe64536de6a8"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "200"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 18 Dec 2026 05:29:26 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Gq0BMFWmNHLj7BYe5RvC7jdZpKxlmOD0fY7i4NxDsF02JeKEFAf0pNkv1M79wLPga5EBvRJ67FW7Y5IBuoVWquNB79cYsBKIw1fm2%2BQuhXmzc7BbJoRyRd7ZIq9hMqGjp%2FulW08dQg%3D%3D\"}]}"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6bbc511ea895507-DEL"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": \"eb0fffba-c078-43be-9048-fe64536de6a8\",\n  \"name\": \"Stelvio Pass\",\n  \"address\": \"Stelvio Pass, South Tyrol, Italy\",\n  \"latitude\": 46.5286,\n  \"longitude\": 10.453,\n  \"route_notes\": \"Best ridden June to September.\",\n  \"status\": \"planned\",\n  \"created_at\": \"2026-12-18T10:47:45.306388+05:30\",\n  \"updated_at\": \"2026-12-18T10:59:27.969923+05:30\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth}}"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/yet-to-conquer/eb0fffba-c078-43be-9048-fe64536de6a8",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "yet-to-conquer",
+                "eb0fffba-c078-43be-9048-fe64536de6a8"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "New Request",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "{{auth}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{url}}/yet-to-conquer/eb0fffba-c078-43be-9048-fe64536de6a8",
+                  "host": [
+                    "{{url}}"
+                  ],
+                  "path": [
+                    "yet-to-conquer",
+                    "eb0fffba-c078-43be-9048-fe64536de6a8"
+                  ]
+                }
+              },
+              "status": "",
+              "code": 204,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": ":status",
+                  "value": "204"
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 18 Dec 2026 05:31:21 GMT"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=DidxazPlaxCR107Tfaj6dUEIwj51o17ocuhlEHaLo1Zn7Y0ZcMQYMuLUneiKYvGZ6vml1062GCY7RCGRfRyqUCxOxuDiPjDlyOGap5no1Wmon6EzZ8Kb6d0gwx2y%2BMp82liwD2CrCQ%3D%3D\"}]}"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6bbc7e1ef8f563c-DEL"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

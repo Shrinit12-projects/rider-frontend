@@ -6,6 +6,7 @@ import '../../shared/widgets/app_widgets.dart';
 import '../auth/auth.dart';
 import '../bikes/screens/my_bikes_screen.dart';
 import '../invites/screens/invites_screen.dart';
+import 'yet_to_conquer_screen.dart';
 import '../welcome/welcome_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -160,9 +161,9 @@ class ProfileScreen extends StatelessWidget {
                       _ProfileMenuTile(
                         icon: Icons.explore_outlined,
                         title: 'Yet To Conquer',
-                        onTap: () => AppFeedback.showMessage(
-                          context,
-                          'Ride goals are coming soon.',
+                        onTap: () => Get.to(
+                          () => const YetToConquerScreen(),
+                          transition: Transition.rightToLeft,
                         ),
                       ),
                       _ProfileMenuTile(
